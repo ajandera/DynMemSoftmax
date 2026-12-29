@@ -1,6 +1,6 @@
 # DynMemSoftmax reproducibility package
 
-This package accompanies the held-out evaluations in *DynMemSoftmax: A Differentiable Temporal Activation Layer for Sequence Classification*. It includes the experimental drivers, input checksums, 880 per-seed result files and the analysis for manuscript Tables 3–4 and Supplementary Tables S1–S10 and S15–S30. The historical appendix (manuscript Tables 5–8; Supplementary Tables S11–S14) transcribes the initial submission. Its original numerical entries have no verified run-level trace.
+This package accompanies the held-out evaluations in *DynMemSoftmax: A Differentiable Temporal Activation Layer for Noise-Robust Sequence Classification*. It includes the experimental drivers, input checksums, 1,040 per-seed result files (including the simplex weight-tuning study in `tune_weights.py`) and the analysis for manuscript Tables 3–6 and Supplementary Tables S1–S10, S15–S30, and S31–S33.
 
 ## Recalculate the tables from archived results
 
@@ -28,9 +28,10 @@ Choose a new work directory. The command downloads the measured inputs from the 
 | Table S1 and Tables S15–S30 (all-method metrics) | experiment.py | results |
 | Table S2 | memory_ablation.py | memory-results |
 | Tables S3–S4 | synthetic_factorial.py | factorial-results |
-| Manuscript Tables 3–4 (Supplementary Tables S5–S6) | matched_softmax.py | matched-results |
+| Manuscript Tables 3–6 (Supplementary Tables S5–S6) | matched_softmax.py | matched-results |
 | Tables S7–S8 | matched_softmax.py with --detection | detection-results |
 | Tables S9–S10 | validation_threshold.py | threshold-results |
+| Manuscript Tables 3 & 5 (val-tuned) and Tables S31–S33 | tune_weights.py (`summarize_tune.py`) | tune-results |
 
 The design module lists seeds 40–49 and the dataset/backbone order. The experiment module defines the splits and preprocessing. Both synthetic tasks use 60/20/20 separate windows. CWRU records 105/106 train, 107 validates and 108 tests (80/40/40 windows). The positive class is a standardized amplitude excursion. MIT-BIH records 100, 101, 103, 105, 106 and 115 train; 119 and 200 validate; 203 and 215 test (60/20/20 windows). Labels mark intervals around the selected beats. Each window contains 150 samples.
 
